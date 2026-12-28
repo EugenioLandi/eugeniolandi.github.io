@@ -1,80 +1,62 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: "Lato", sans-serif;
     background-color: white;
-    max-width: 1080px;
+    max-width: 1112px;
     margin: 0 auto;
-    float: none;
 }
 
-p {
-    color: #454545;
-    font-weight: normal;
-    vertical-align: baseline;
-    font-size: 15.0pt;
-    line-height: 1.38;
-}
-
-h1 {
-    font-size: 40.0pt;
-    font-weight: 300;
-    margin-top: 0.2em;
-    margin-bottom: 0.2em;
-}
-
+p,
 ul {
     color: #454545;
     font-weight: normal;
-    vertical-align: baseline;
-    font-size: 15.0pt;
+    font-size: 15pt;
 }
 
-h2 {
-    color: #0077aa;
-    font-weight: 300;
+p {
+    line-height: 1.38;
 }
 
-h3 {
-    color: #0077aa;
-    font-weight: 300;
+ul {
+    margin: 0;
+    padding-left: 1.2em;
 }
 
 li {
     margin: 10px 0;
 }
 
-a:link {
-    color: #0077aa;
-    background-color: transparent;
-    text-decoration: none;
+h1 {
+    font-size: 40pt;
+    font-weight: 300;
+    margin-top: 0.2em;
+    margin-bottom: 0.2em;
 }
 
-a:visited {
+h2,
+h3 {
     color: #0077aa;
-    background-color: transparent;
+    font-weight: 400;
+}
+
+a {
+    color: #0077aa;
     text-decoration: none;
 }
 
 a:hover {
-    color: #0077aa;
-    background-color: transparent;
     text-decoration: underline;
 }
 
 #container {
     width: 100%;
-    margin: 16px auto;
+    margin: 16px auto 100px;
     padding: 16px;
-}
-
-#box {
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
-}
-
-#my-img {
-    float: right;
-    padding: 0 0 10px 10px;
 }
 
 #main-header {
@@ -83,39 +65,68 @@ a:hover {
     padding: 5px;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 1em;
+#main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 28px;
+    padding: 8px 0;
+    font-size: 15pt;
 }
 
-th, td {
-  border: 1px solid #0077aa;
-  padding: 8px 12px;
-  text-align: left;
-  vertical-align: top;
-  font-family: "Lato", sans-serif;
-  color: #454545;
-  background-color: transparent;
+#my-img {
+    float: right;
+    width: 30%;
+    height: auto;
+    margin: 0 0 10px 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1em;
+}
+
+th,
+td {
+    border: 1px solid #0077aa;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+    color: #454545;
+    font-size: 15pt;
+}
+
+/* Align the first bullet with the text of the neighbouring cells */
+td > ul > li:first-child {
+    margin-top: 0;
 }
 
 thead th {
-  background-color: #ffffff; /* matches header accent, light blue */
-  color: #0077aa;           /* header text color */
-  font-weight: 600;
+    color: #0077aa;
+    font-weight: 700;
 }
 
 tbody tr:nth-child(even) {
-  background-color: #f5fcff; /* very pale blue for alternate rows */
+    background-color: #f5fcff; /* very pale blue for alternate rows */
 }
 
-ul {
-  margin: 0;
-  padding-left: 1.2em;
-  color: #454545;
-  font-size: 15pt;
-}
+@media (max-width: 600px) {
+    #my-img {
+        display: block;
+        float: none;
+        width: 60%;
+        max-width: 260px;
+        margin: 0 auto 16px;
+    }
 
-a {
-  color: #0077aa;
+    th,
+    td {
+        padding: 6px 8px;
+        font-size: 12pt;
+    }
+
+    td ul {
+        font-size: 12pt;
+    }
 }
